@@ -679,7 +679,7 @@ namespace QuickPark.API.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid>("DriverUserId")
+                    b.Property<Guid>("DriverId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime?>("FailedAt")
@@ -749,7 +749,7 @@ namespace QuickPark.API.Migrations
 
                     b.HasIndex("Status");
 
-                    b.HasIndex("DriverUserId", "CreatedAt");
+                    b.HasIndex("DriverId", "CreatedAt");
 
                     b.HasIndex("ProviderId", "Status");
 
@@ -845,7 +845,7 @@ namespace QuickPark.API.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid>("DriverUserId")
+                    b.Property<Guid>("DriverId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("EndTime")
@@ -916,7 +916,7 @@ namespace QuickPark.API.Migrations
 
                     b.HasIndex("VehicleTypeId");
 
-                    b.HasIndex("DriverUserId", "StartTime");
+                    b.HasIndex("DriverId", "StartTime");
 
                     b.HasIndex("FacilityId", "Status", "StartTime");
 
@@ -1235,7 +1235,7 @@ namespace QuickPark.API.Migrations
 
                     b.HasOne("QuickPark.API.Models.User", null)
                         .WithMany()
-                        .HasForeignKey("DriverUserId")
+                        .HasForeignKey("DriverId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -1294,7 +1294,7 @@ namespace QuickPark.API.Migrations
                 {
                     b.HasOne("QuickPark.API.Models.User", "Driver")
                         .WithMany()
-                        .HasForeignKey("DriverUserId")
+                        .HasForeignKey("DriverId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
