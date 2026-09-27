@@ -135,6 +135,9 @@ namespace QuickPark.API.Migrations
 
                     b.HasIndex("ParkingId");
 
+                    b.HasIndex("ReservationId")
+                        .IsUnique();
+
                     b.HasIndex("Status");
 
                     b.HasIndex("Type");
