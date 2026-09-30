@@ -670,6 +670,12 @@ namespace QuickPark.API.Migrations
                     b.Property<Guid>("ReservationId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Stage")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("PARKING_CHARGE");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("text");
