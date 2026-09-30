@@ -814,6 +814,12 @@ namespace QuickPark.API.Migrations
                     b.Property<int>("Hours")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsAgentBooking")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsApprovedByProvider")
+                        .HasColumnType("boolean");
+
                     b.Property<decimal>("ProviderAmount")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");
